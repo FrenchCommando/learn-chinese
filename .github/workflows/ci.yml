@@ -1,0 +1,20 @@
+name: CI
+
+# Tests only. Deploys are manual for now: on the Pi,
+#   cd ~/chinese && git pull && docker compose up -d --build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
