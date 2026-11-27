@@ -3,7 +3,7 @@ name: chinese
 # Static site in a read-only nginx:alpine container, published on loopback only.
 # The host nginx (deploy/edge-chinese.conf) terminates TLS for chinese.http.nyc
 # and proxies here. Deployed by hand on the Pi:
-#   cd ~/chinese && git pull && docker compose up -d --build
+#   cd ~/learn-chinese && git pull && docker compose up -d --build
 
 services:
   chinese:

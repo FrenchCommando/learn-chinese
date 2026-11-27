@@ -1,7 +1,7 @@
 name: CI
 
 # Tests only. Deploys are manual for now: on the Pi,
-#   cd ~/chinese && git pull && docker compose up -d --build
+#   cd ~/learn-chinese && git pull && docker compose up -d --build
 on:
   push:
   pull_request:

@@ -1,4 +1,4 @@
-# chinese.http.nyc
+# learn-chinese: chinese.http.nyc
 
 Learn and practise Mandarin in the browser: the four tones and tone sandhi, the
 HSK 1 word list and everyday phrases, spaced-repetition flashcards, quizzes
@@ -29,5 +29,5 @@ Container on `127.0.0.1:3040`, host nginx in front (`deploy/edge-chinese.conf`
 has the one-time setup). On the Pi:
 
 ```sh
-cd ~/chinese && git pull && docker compose up -d --build
+cd ~/learn-chinese && git pull && docker compose up -d --build
 ```
