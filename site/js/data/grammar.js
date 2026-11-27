@@ -19,6 +19,7 @@ export default [
   { h: '个', p: 'ge4', e: 'general measure word' },
   { h: '本', p: 'ben3', e: 'measure word for books' },
   { h: '些', p: 'xie1', e: 'some' },
+  { h: '一点儿', p: 'yi1 dianr3', e: 'a little, a bit' },
   { h: '喂', p: 'wei4', e: 'hello (on the phone)' },
   { h: '谢谢', p: 'xie4 xie5', e: 'thank you' },
   { h: '不客气', p: 'bu4 ke4 qi5', e: "you're welcome" },

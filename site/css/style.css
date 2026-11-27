@@ -78,7 +78,7 @@ button.danger { color: var(--no); border-color: var(--no); }
 .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0; }
 .chip { padding: .3rem .75rem; border-radius: 999px; font-size: .9rem; }
 .chip.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.tabs { display: flex; gap: 1.2rem; border-bottom: 1px solid var(--rule); margin-bottom: .6rem; }
+.tabs { display: flex; flex-wrap: wrap; column-gap: 1.2rem; border-bottom: 1px solid var(--rule); margin-bottom: .6rem; }
 .tabs a { padding: .4rem 0; text-decoration: none; color: var(--muted); }
 .tabs a.on { color: var(--ink); box-shadow: inset 0 -2px var(--accent); }
 .search { width: 100%; padding: .6rem .8rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); margin: .4rem 0; }

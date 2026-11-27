@@ -15,7 +15,7 @@ export default [
   { h: '朋友', p: 'peng2 you5', e: 'friend' },
   { h: '医生', p: 'yi1 sheng1', e: 'doctor' },
   { h: '先生', p: 'xian1 sheng5', e: 'Mr., sir' },
-  { h: '小姐', p: 'xiao3 jie3', e: 'Miss, young lady' },
+  { h: '小姐', p: 'xiao3 jie5', e: 'Miss, young lady' },
   { h: '人', p: 'ren2', e: 'person' },
   { h: '谁', p: 'shei2', e: 'who' },
   { h: '名字', p: 'ming2 zi5', e: 'name' },

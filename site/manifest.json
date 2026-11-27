@@ -1,7 +1,7 @@
 {
-  "name": "Chinese: tones, HSK 1–2, flashcards",
+  "name": "Chinese: tones, HSK 1–6, flashcards",
   "short_name": "Chinese",
-  "description": "Learn and practise Mandarin: tones, HSK 1 and 2 words and phrases, flashcards, quizzes.",
+  "description": "Learn and practise Mandarin: tones, HSK 1–6 words and phrases, flashcards, quizzes.",
   "id": "/",
   "start_url": "/#home",
   "scope": "/",

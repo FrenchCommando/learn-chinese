@@ -20,7 +20,6 @@ export default [
   { h: '找', p: 'zhao3', e: 'to look for' },
   { h: '告诉', p: 'gao4 su5', e: 'to tell' },
   { h: '介绍', p: 'jie4 shao4', e: 'to introduce' },
-  { h: '回答', p: 'hui2 da2', e: 'to answer' },
   { h: '问', p: 'wen4', e: 'to ask' },
   { h: '说话', p: 'shuo1 hua4', e: 'to talk' },
   { h: '准备', p: 'zhun3 bei4', e: 'to prepare' },

@@ -8,7 +8,6 @@ export default [
   { h: '快', p: 'kuai4', e: 'fast' },
   { h: '慢', p: 'man4', e: 'slow' },
   { h: '忙', p: 'mang2', e: 'busy' },
-  { h: '欢迎', p: 'huan1 ying2', e: 'to welcome' },
   { h: '姓', p: 'xing4', e: 'surname, to be surnamed' },
   { h: '课', p: 'ke4', e: 'lesson, class' },
   { h: '题', p: 'ti2', e: 'exercise, exam question' },

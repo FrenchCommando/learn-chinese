@@ -3,6 +3,7 @@ export default [
   { h: '宾馆', p: 'bin1 guan3', e: 'hotel, guesthouse' },
   { h: '房间', p: 'fang2 jian1', e: 'room' },
   { h: '机场', p: 'ji1 chang3', e: 'airport' },
+  { h: '火车站', p: 'huo3 che1 zhan4', e: 'train station' },
   { h: '教室', p: 'jiao4 shi4', e: 'classroom' },
   { h: '公司', p: 'gong1 si1', e: 'company' },
   { h: '门', p: 'men2', e: 'door' },

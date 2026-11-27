@@ -18,14 +18,29 @@ function checkEntry(w, where) {
 }
 
 test('words', () => {
-  for (const level of [1, 2]) {
-    const n = wordsAt(level).length;
-    assert.ok(n >= 145 && n <= 155, `HSK ${level}: ${n} words`);
+  // Official HSK 2012 sizes; a few words are listed at two levels and appear
+  // only at the lower one.
+  const official = { 1: 150, 2: 150, 3: 300, 4: 600, 5: 1300, 6: 2500 };
+  for (const [level, size] of Object.entries(official)) {
+    const n = wordsAt(Number(level)).length;
+    assert.ok(n >= size - 5 && n <= size + 2, `HSK ${level}: ${n} words, official ${size}`);
   }
-  for (const t of TOPICS) assert.ok(t.words.length > 0 && t.words.length <= 30, `${t.id}: ${t.words.length}`);
+  // Hand-written topic files stay small (and so safe to write in one go).
+  for (const t of TOPICS.filter((x) => x.level <= 2)) assert.ok(t.words.length > 0 && t.words.length <= 30, `${t.id}: ${t.words.length}`);
   for (const w of WORDS) {
     checkEntry(w, `${w.topic} ${w.p}`);
     assert.ok([...w.h].every((c) => HAN.test(c)), `${w.p}: only characters`);
+    assert.ok(!HAN.test(w.e), `${w.p}: English gloss holds characters`);
+  }
+});
+
+test('generated levels hold citation tones for yi and bu', () => {
+  for (const w of WORDS) {
+    const groups = align(w.h, w.p);
+    syllables(w.p).forEach((s, i) => {
+      if (groups[i] === '一') assert.equal(s, 'yi1', `${w.p}`);
+      if (groups[i] === '不') assert.ok(s === 'bu4' || s === 'bu5', `${w.p}`);
+    });
   }
 });
 
@@ -43,9 +58,10 @@ test('ids are unique', () => {
     assert.ok(!seen.has(w.h), `duplicate: ${w.p} and ${seen.get(w.h)}`);
     seen.set(w.h, w.p);
   }
-  // Distinct meanings within words, so quiz options never collide.
+  // Distinct meanings in the hand-written levels. The generated ones repeat a
+  // few dictionary glosses; quiz.js never offers two options with the same one.
   const meanings = new Map();
-  for (const w of WORDS) {
+  for (const w of WORDS.filter((x) => x.level <= 2)) {
     assert.ok(!meanings.has(w.e), `same English "${w.e}": ${w.p} and ${meanings.get(w.e)}`);
     meanings.set(w.e, w.p);
   }

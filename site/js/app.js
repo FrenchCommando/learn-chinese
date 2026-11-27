@@ -97,7 +97,10 @@ function deckPool(deck) {
   return wordsAt(level);
 }
 const DECKS = [...HSK.map((l) => [`hsk${l.id}`, `${l.label} (${wordsAt(l.id).length})`]), ['phrases', `Phrases (${PHRASES.length})`], ['all', 'All']];
-const knownDeck = (deck) => (DECKS.some(([id]) => id === deck) ? deck : 'hsk1');
+// One-syllable words for the tone drill: common ones only, so the answer
+// is a word worth knowing.
+const TONE_POOL = WORDS.filter((w) => w.level <= 3);
+const knownDeck =(deck) => (DECKS.some(([id]) => id === deck) ? deck : 'hsk1');
 S.deck = knownDeck(S.deck);
 S.quizDeck = knownDeck(S.quizDeck);
 S.matchDeck = knownDeck(S.matchDeck) === 'phrases' ? 'hsk1' : knownDeck(S.matchDeck);
@@ -109,11 +112,11 @@ function home() {
   const tile = (href, title, text) => h('a', { class: 'tile', href }, h('strong', null, title), h('span', { class: 'small muted' }, text));
   mount(
     h('h1', null, 'Learn Mandarin, a few minutes a day'),
-    h('p', { class: 'lead' }, `Start with the four tones, then the ${WORDS.length} words of HSK 1 and 2 and ${PHRASES.length} everyday phrases. Flashcards come back just before you forget them; quizzes and games mix it up.`),
+    h('p', { class: 'lead' }, `Start with the four tones, then the ${WORDS.length.toLocaleString('en-US')} words of HSK 1 to 6 and ${PHRASES.length} everyday phrases. Flashcards come back just before you forget them; quizzes and games mix it up.`),
     voiceNote(),
     h('div', { class: 'tiles' },
       tile('#tones', 'Tones', 'The four tones, sandhi, and a listening drill'),
-      tile('#words', 'Words', 'HSK 1 and 2 by topic, and phrases. Tap to hear.'),
+      tile('#words', 'Words', 'HSK 1 to 6, and phrases. Search, tap to hear.'),
       tile('#cards', 'Flashcards', st.seen ? `${st.due} due, ${st.unseen} new` : 'Spaced repetition. Start here daily.'),
       tile('#quiz', 'Quiz', 'Meaning, characters, pinyin, listening'),
       tile('#numbers', 'Numbers', 'Read and hear numbers up to 99,999,999'),
@@ -171,52 +174,65 @@ function tonesView() {
       examples[rule].length > 0 && h('ul', { class: 'examples' }, examples[rule].slice(0, 6).map((e) =>
         h('li', null, hanziEl(e), ' ', pinyinEl(e), ' → ', pinyinEl(e, py.sandhi(e.h, e.p)), ' ', h('span', { class: 'muted' }, e.e), ' ', playBtn(e.h)))))),
     h('h2', null, 'Listening drill'),
-    h('p', null, `Hear a one-syllable word and pick its tone. ${toneWords(WORDS).length} words in the pool.`),
+    h('p', null, `Hear a one-syllable word and pick its tone. ${toneWords(TONE_POOL).length} words in the pool, from HSK 1 to 3.`),
     drill,
   );
-  runQuiz(drill, 'tone', WORDS);
+  runQuiz(drill, 'tone', TONE_POOL);
 }
 
-// Tabs: #words (HSK 1), #words/2 (HSK 2), #words/phrases.
+// Tabs: #words (HSK 1), #words/<n> (HSK n), #words/phrases. The search box
+// looks through every level and the phrases, whatever the tab.
+const ROW_LIMIT = 200;
+
 function wordsView(arg) {
   const tab = arg === 'phrases' ? 'phrases' : HSK.find((l) => String(l.id) === arg)?.id ?? 1;
   const levelWords = tab === 'phrases' ? [] : wordsAt(tab);
   const levelTopics = TOPICS.filter((t) => t.level === tab);
   let topic = 'all';
   let query = '';
+  let limit = ROW_LIMIT;
   const list = h('div', { class: 'list' });
+
+  function matches(w, q) {
+    const plain = q.replace(/[1-5]/g, '').replace(/\s+/g, '');
+    return w.h.includes(query.trim()) || w.e.toLowerCase().includes(q)
+      || py.toneless(w.p).replace(/\s+/g, '').includes(plain) || w.p.replace(/\s+/g, '').includes(q.replace(/\s+/g, ''));
+  }
 
   function rows() {
     const q = query.trim().toLowerCase();
-    const plain = q.replace(/[1-5]/g, '').replace(/\s+/g, '');
-    const pool = tab === 'phrases' ? PHRASES : levelWords.filter((w) => topic === 'all' || w.topic === topic);
-    const hits = !q ? pool : pool.filter((w) => w.h.includes(query.trim()) || w.e.toLowerCase().includes(q)
-      || py.toneless(w.p).replace(/\s+/g, '').includes(plain) || w.p.replace(/\s+/g, '').includes(q.replace(/\s+/g, '')));
-    list.replaceChildren(...(hits.length ? hits.map((w) => {
-      const st = state.srs[w.h];
-      return h('div', { class: 'row', role: 'button', tabindex: '0', onclick: () => say(w.h), onkeydown: (ev) => { if (ev.key === 'Enter') say(w.h); } },
-        hanziEl(w, 'hz'),
-        h('div', { class: 'row-text' }, pinyinEl(w), spokenEl(w), h('span', { class: 'en' }, w.e)),
-        h('span', { class: st ? (st.interval >= 21 ? 'dot mature' : 'dot seen') : 'dot', title: st ? `next review in ${Math.max(0, Math.round((st.due - Date.now()) / srs.DAY))} d` : 'not studied yet' }),
-        playBtn(w.h));
-    }) : [h('p', { class: 'muted' }, 'Nothing matches.')]));
+    const pool = q ? ALL : tab === 'phrases' ? PHRASES : levelWords.filter((w) => topic === 'all' || w.topic === topic);
+    const hits = q ? pool.filter((w) => matches(w, q)) : pool;
+    const shown = hits.slice(0, limit);
+    fill(list,
+      shown.map((w) => {
+        const st = state.srs[w.h];
+        return h('div', { class: 'row', role: 'button', tabindex: '0', onclick: () => say(w.h), onkeydown: (ev) => { if (ev.key === 'Enter') say(w.h); } },
+          hanziEl(w, 'hz'),
+          h('div', { class: 'row-text' }, pinyinEl(w), spokenEl(w), h('span', { class: 'en' }, w.e), q && w.level ? h('span', { class: 'small muted' }, `HSK ${w.level}`) : null),
+          h('span', { class: st ? (st.interval >= 21 ? 'dot mature' : 'dot seen') : 'dot', title: st ? `next review in ${Math.max(0, Math.round((st.due - Date.now()) / srs.DAY))} d` : 'not studied yet' }),
+          playBtn(w.h));
+      }),
+      hits.length === 0 && h('p', { class: 'muted' }, 'Nothing matches.'),
+      hits.length > shown.length && h('button', { type: 'button', onclick: () => { limit = Infinity; rows(); } }, `Show all ${hits.length}`));
   }
 
   const topicChips = h('div');
   function renderChips() {
-    topicChips.replaceChildren(chips([['all', 'All'], ...levelTopics.map((t) => [t.id, t.label])], topic, (id) => { topic = id; renderChips(); rows(); }));
+    topicChips.replaceChildren(chips([['all', 'All'], ...levelTopics.map((t) => [t.id, t.label])], topic, (id) => { topic = id; limit = ROW_LIMIT; renderChips(); rows(); }));
   }
   mount(
     h('h1', null, tab === 'phrases' ? 'Phrases' : 'Words'),
     h('div', { class: 'tabs' },
       HSK.map((l) => h('a', { href: l.id === 1 ? '#words' : `#words/${l.id}`, class: tab === l.id ? 'on' : '' }, `${l.label} (${wordsAt(l.id).length})`)),
       h('a', { href: '#words/phrases', class: tab === 'phrases' ? 'on' : '' }, `Phrases (${PHRASES.length})`)),
-    tab !== 'phrases' && topicChips,
-    h('input', { type: 'search', class: 'search', placeholder: 'Search English, pinyin or characters', 'aria-label': 'Search', oninput: (ev) => { query = ev.target.value; rows(); } }),
+    levelTopics.length > 1 && topicChips,
+    tab > 2 && h('p', { class: 'small muted' }, 'Most frequent words first.'),
+    h('input', { type: 'search', class: 'search', placeholder: 'Search all levels: English, pinyin or characters', 'aria-label': 'Search', oninput: (ev) => { query = ev.target.value; limit = ROW_LIMIT; rows(); } }),
     h('p', { class: 'small muted' }, 'Tap a row to hear it. The dot shows flashcard progress: grey not studied, blue learning, green known.'),
     list,
   );
-  if (tab !== 'phrases') renderChips();
+  if (levelTopics.length > 1) renderChips();
   rows();
 }
 
@@ -313,7 +329,7 @@ function quizView(arg) {
     const box = h('div', { class: 'quiz' });
     const deckRow = arg === 'tone' ? null : chips(DECKS, S.quizDeck, (id) => { S.quizDeck = id; save(); route(); });
     mount(h('p', null, h('a', { href: '#quiz' }, '← All quizzes')), h('h1', null, MODES[arg].label), h('p', { class: 'muted' }, MODES[arg].hint), deckRow, box);
-    runQuiz(box, arg, arg === 'tone' ? WORDS : deckPool(S.quizDeck));
+    runQuiz(box, arg, arg === 'tone' ? TONE_POOL : deckPool(S.quizDeck));
     return;
   }
   mount(h('h1', null, 'Quiz'), voiceNote(), h('div', { class: 'tiles' }, Object.entries(MODES).map(([id, m]) =>

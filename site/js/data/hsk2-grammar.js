@@ -2,7 +2,7 @@
 export default [
   { h: '吧', p: 'ba5', e: 'particle: suggestion' },
   { h: '得', p: 'de5', e: 'particle: degree complement' },
-  { h: '过', p: 'guo5', e: 'particle: past experience' },
+  { h: '过', p: 'guo4', e: 'to pass; particle: past experience' },
   { h: '比', p: 'bi3', e: 'than, compared with' },
   { h: '别', p: 'bie2', e: "don't" },
   { h: '也', p: 'ye3', e: 'also, too' },

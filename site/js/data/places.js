@@ -24,7 +24,7 @@ export default [
   { h: '狗', p: 'gou3', e: 'dog' },
   { h: '猫', p: 'mao1', e: 'cat' },
   { h: '前面', p: 'qian2 mian4', e: 'in front' },
-  { h: '后面', p: 'hou4 mian4', e: 'behind' },
+  { h: '后面', p: 'hou4 mian5', e: 'behind' },
   { h: '里', p: 'li3', e: 'inside' },
   { h: '上', p: 'shang4', e: 'on, above, up' },
   { h: '下', p: 'xia4', e: 'under, below, down' },
