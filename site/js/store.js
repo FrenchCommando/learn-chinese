@@ -10,8 +10,9 @@ export const DEFAULTS = {
     newPerSession: 10,
     front: 'hanzi', // flashcard front: 'hanzi' or 'english'
     ignoreTones: false, // pinyin typing: accept answers without tones
-    deck: 'words', // flashcard deck: 'words', 'phrases' or 'all'
-    quizDeck: 'words',
+    deck: 'hsk1', // flashcard deck: 'hsk1', 'hsk2', 'phrases' or 'all'
+    quizDeck: 'hsk1',
+    matchDeck: 'hsk1', // as deck, without 'phrases'
     numLevel: 'tens', // numbers.js LEVELS id
     numMode: 'read', // 'read', 'listen' or 'pick'
     matchWith: 'english', // match game right column: 'english' or 'pinyin'

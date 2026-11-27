@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { WORDS, PHRASES, ALL, TOPICS } from '../site/js/data/index.js';
+import { WORDS, PHRASES, ALL, TOPICS, wordsAt } from '../site/js/data/index.js';
 import { TONE_EXAMPLES } from '../site/js/data/tones.js';
 import { DIGITS } from '../site/js/data/numerals.js';
 import { parseSyllable, align, syllables, sandhi, sandhiChanges } from '../site/js/pinyin.js';
@@ -18,7 +18,10 @@ function checkEntry(w, where) {
 }
 
 test('words', () => {
-  assert.ok(WORDS.length >= 140, `only ${WORDS.length}`);
+  for (const level of [1, 2]) {
+    const n = wordsAt(level).length;
+    assert.ok(n >= 145 && n <= 155, `HSK ${level}: ${n} words`);
+  }
   for (const t of TOPICS) assert.ok(t.words.length > 0 && t.words.length <= 30, `${t.id}: ${t.words.length}`);
   for (const w of WORDS) {
     checkEntry(w, `${w.topic} ${w.p}`);

@@ -1,7 +1,7 @@
 # learn-chinese: chinese.http.nyc
 
 Learn and practise Mandarin in the browser: the four tones and tone sandhi, the
-HSK 1 word list and everyday phrases, spaced-repetition flashcards, quizzes
+HSK 1 and 2 word lists and everyday phrases, spaced-repetition flashcards, quizzes
 (meaning, characters, pinyin typing, listening, tones), a numbers drill and a
 matching game. Audio is the device's own zh-CN speech synthesis. Progress lives
 in localStorage. Static site, no build step, works offline once loaded.

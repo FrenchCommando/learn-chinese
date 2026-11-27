@@ -1,0 +1,23 @@
+// HSK 2: particles, adverbs, conjunctions and modal verbs.
+export default [
+  { h: '吧', p: 'ba5', e: 'particle: suggestion' },
+  { h: '得', p: 'de5', e: 'particle: degree complement' },
+  { h: '过', p: 'guo5', e: 'particle: past experience' },
+  { h: '比', p: 'bi3', e: 'than, compared with' },
+  { h: '别', p: 'bie2', e: "don't" },
+  { h: '也', p: 'ye3', e: 'also, too' },
+  { h: '还', p: 'hai2', e: 'still, in addition' },
+  { h: '每', p: 'mei3', e: 'every' },
+  { h: '最', p: 'zui4', e: 'most' },
+  { h: '真', p: 'zhen1', e: 'really, truly' },
+  { h: '非常', p: 'fei1 chang2', e: 'extremely' },
+  { h: '一起', p: 'yi1 qi3', e: 'together' },
+  { h: '可能', p: 'ke3 neng2', e: 'maybe, possible' },
+  { h: '可以', p: 'ke3 yi3', e: 'may, can (allowed)' },
+  { h: '要', p: 'yao4', e: 'to want, to need, will' },
+  { h: '为什么', p: 'wei4 shen2 me5', e: 'why' },
+  { h: '因为', p: 'yin1 wei4', e: 'because' },
+  { h: '所以', p: 'suo3 yi3', e: 'so, therefore' },
+  { h: '虽然', p: 'sui1 ran2', e: 'although' },
+  { h: '但是', p: 'dan4 shi4', e: 'but' },
+];

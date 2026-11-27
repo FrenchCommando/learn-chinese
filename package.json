@@ -2,7 +2,7 @@
   "name": "chinese",
   "private": true,
   "type": "module",
-  "description": "Learn and practice Mandarin: tones, HSK 1 words and phrases, flashcards, quizzes. Static site, no build step.",
+  "description": "Learn and practice Mandarin: tones, HSK 1 and 2 words and phrases, flashcards, quizzes. Static site, no build step.",
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "precache": "node scripts/precache.mjs",
