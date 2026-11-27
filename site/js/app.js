@@ -318,6 +318,16 @@ function cardsView() {
   }
 }
 
+// After an answer, bring the Next button on screen (on a phone the feedback
+// lands below the fold) and, after typing, give it focus so Enter goes on.
+function revealNext(feedback, focus) {
+  const btn = feedback.querySelector('.next');
+  setTimeout(() => {
+    if (focus) btn.focus({ preventScroll: true });
+    btn.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }, 0);
+}
+
 function when(ms) {
   if (ms < 3600e3) return `in ${Math.max(1, Math.round(ms / 60e3))} min`;
   if (ms < srs.DAY) return `in ${Math.round(ms / 3600e3)} h`;
@@ -408,10 +418,8 @@ function runQuiz(box, mode, pool) {
         h('strong', null, ok ? 'Right' : 'Not quite'),
         h('div', { class: 'entry' }, hanziEl(w, 'hz big'), h('div', null, pinyinEl(w), ' ', playBtn(w.h)), spokenEl(w), h('div', { class: 'en' }, w.e)),
         h('button', { type: 'button', class: 'primary next', onclick: next }, n === ROUND ? 'See score' : 'Next'));
-      if (mode === 'pinyin') {
-        keyHandler = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); next(); } };
-        setTimeout(() => feedback.querySelector('.next').focus(), 0);
-      }
+      revealNext(feedback, mode === 'pinyin');
+      if (mode === 'pinyin') keyHandler = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); next(); } };
     }
 
     box.replaceChildren(h('p', { class: 'small muted progress' }, `Question ${n + 1} of ${ROUND} · ${score} right`), prompt, body, feedback);
@@ -464,7 +472,7 @@ function numbersView() {
       feedback.replaceChildren(h('strong', null, ok ? 'Right' : 'Not quite'),
         h('div', { class: 'entry' }, h('div', { class: 'en big' }, entry.e), hanziEl(entry, 'hz big'), h('div', null, pinyinEl(entry), ' ', playBtn(entry.h))),
         h('button', { type: 'button', class: 'primary next', onclick: next }, 'Next'));
-      setTimeout(() => feedback.querySelector('.next').focus(), 0);
+      revealNext(feedback, true);
       keyHandler = (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); next(); } };
     }
 
@@ -619,4 +627,4 @@ function route() {
 window.addEventListener('hashchange', route);
 route();
 
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});

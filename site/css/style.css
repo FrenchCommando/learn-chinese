@@ -65,6 +65,9 @@ button { cursor: pointer; border: 1px solid var(--rule); background: var(--paper
 button:hover:not(:disabled) { border-color: var(--muted); }
 button:disabled { cursor: default; }
 button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+/* The main action (Next, Show, Study, Another round) spans the column, an easy thumb target. */
+button.primary { display: block; width: 100%; padding: .85rem 1rem; font-size: 1.05rem; margin-top: .6rem; }
+.typing button.primary { display: inline-block; width: auto; padding: .5rem .9rem; font-size: 1rem; margin-top: 0; }
 button.danger { color: var(--no); border-color: var(--no); }
 .play { padding: .15rem .55rem; font-size: .8rem; line-height: 1.4; border-radius: 999px; vertical-align: middle; }
 .huge-play { font-size: 2.4rem; width: 6rem; height: 6rem; border-radius: 50%; }
